@@ -1,9 +1,11 @@
 {
-  "source": "matadornetwork.com/travel-map/d36b399390aba663c0e6878d8c8127b1-1682094137",
-  "count": 40,
-  "lincolnMarker": "👶",
+  "source": "tripit auto-sync (2026-11-29)",
+  "count": 42,
+  "lincolnMarker": "\ud83d\udc76",
   "lincolnVisitedIsoNums": [
     "044",
+    "484",
+    "604",
     "620",
     "840"
   ],
@@ -17,6 +19,7 @@
     "124",
     "152",
     "156",
+    "158",
     "188",
     "192",
     "208",
@@ -31,6 +34,7 @@
     "380",
     "392",
     "404",
+    "410",
     "484",
     "554",
     "578",
@@ -39,6 +43,7 @@
     "630",
     "634",
     "702",
+    "704",
     "724",
     "752",
     "756",
@@ -348,6 +353,7 @@
     ],
     "Europe": [
       "Denmark",
+      "England",
       "France",
       "Germany",
       "Greece",
@@ -356,10 +362,10 @@
       "Italy",
       "Norway",
       "Portugal",
+      "Scotland",
       "Spain",
       "Sweden",
       "Switzerland",
-      "United Kingdom (England & Scotland)",
       "Vatican City"
     ],
     "North America": [
