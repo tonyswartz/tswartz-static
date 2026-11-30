@@ -373,7 +373,6 @@ def main() -> int:
 
     excluded = load_excluded_trip_uuids()
     trips = fetch_completed_trips()
-    started_trips = fetch_started_trips()
     print(f"Completed trips scanned: {len(trips)} (excluding {len(excluded)} blocked)")
 
     trip_fips: set[str] = set()
