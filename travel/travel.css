@@ -407,16 +407,11 @@ body.travel-page main.page.blog-page {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .continent-grid .continent-block:last-child:nth-child(odd),
-  .continent-grid .travel-lincoln-block {
+  .continent-grid .continent-block:last-child:nth-child(odd):not(.travel-lincoln-block) {
     grid-column: 1 / -1;
     justify-self: center;
     width: min(100%, calc(50% - 8px));
   }
-}
-
-.travel-lincoln-block {
-  grid-column: 1 / -1;
 }
 
 .continent-block {
