@@ -21,8 +21,10 @@ body.travel-page {
 }
 
 body.travel-page main.page.blog-page {
-  width: 100%;
+  width: min(100%, 920px);
   max-width: 920px;
+  margin-inline: auto;
+  align-self: center;
   padding: clamp(12px, 3.5vw, 48px) clamp(12px, 3.5vw, 24px);
   justify-content: flex-start;
 }
@@ -403,11 +405,16 @@ body.travel-page main.page.blog-page {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .continent-grid .continent-block:last-child:nth-child(odd) {
+  .continent-grid .continent-block:last-child:nth-child(odd),
+  .continent-grid .travel-lincoln-block {
     grid-column: 1 / -1;
     justify-self: center;
     width: min(100%, calc(50% - 8px));
   }
+}
+
+.travel-lincoln-block {
+  grid-column: 1 / -1;
 }
 
 .continent-block {
