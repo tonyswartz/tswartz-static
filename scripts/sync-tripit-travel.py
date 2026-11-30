@@ -31,6 +31,28 @@ RESERVATION_OBJECT_TYPES = (
 ADDRESS_KEYS = ("Address", "StartAddress", "EndAddress", "PickupAddress", "DropoffAddress")
 CHILD_GUEST_RE = re.compile(r"\b(child|children|kid|toddler|infant|2yo)\b", re.I)
 
+# Visited ISOs TripIt returns before we add rows to countries.json (Matador scrape gaps).
+EXTRA_COUNTRY_MASTER: dict[str, dict[str, str]] = {
+    "158": {
+        "name": "Taiwan",
+        "iso3": "TWN",
+        "continent": "Asia",
+        "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/taiwan-360x270.jpg",
+    },
+    "410": {
+        "name": "South Korea",
+        "iso3": "KOR",
+        "continent": "Asia",
+        "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/south-korea-360x270.jpg",
+    },
+    "704": {
+        "name": "Vietnam",
+        "iso3": "VNM",
+        "continent": "Asia",
+        "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/vietnam-360x270.jpg",
+    },
+}
+
 
 def run_tripit(args: list[str]) -> dict:
     env = os.environ.copy()
@@ -231,6 +253,30 @@ def rebuild_by_region(states_master: list[dict], visited_fips: set[str]) -> dict
     return dict(sorted(grouped.items()))
 
 
+def ensure_country_master_entries(
+    countries_master: list[dict], visited_iso: set[str]
+) -> list[dict]:
+    known = {c["isoNum"] for c in countries_master}
+    added: list[dict] = []
+    for iso in sorted(visited_iso):
+        if iso in known:
+            continue
+        stub = EXTRA_COUNTRY_MASTER.get(iso)
+        if not stub:
+            print(f"warning: visited iso {iso} missing from countries.json master", file=sys.stderr)
+            continue
+        row = {"isoNum": iso, **stub}
+        countries_master.append(row)
+        added.append(row)
+    if added:
+        countries_master.sort(key=lambda c: c["name"])
+    return countries_master
+
+
+def display_country_count(by_continent: dict[str, list[str]]) -> int:
+    return sum(len(names) for names in by_continent.values())
+
+
 def rebuild_by_continent(countries_master: list[dict], visited_iso: set[str]) -> dict[str, list[str]]:
     grouped: dict[str, list[str]] = {}
     for country in countries_master:
@@ -386,10 +432,14 @@ def main() -> int:
 
     if countries_changed:
         countries_data["visitedIsoNums"] = sorted(new_country_iso)
-        countries_data["count"] = len(new_country_iso)
-        countries_data["byContinent"] = rebuild_by_continent(
+        countries_data["countries"] = ensure_country_master_entries(
             countries_data["countries"], set(new_country_iso)
         )
+        by_continent = rebuild_by_continent(
+            countries_data["countries"], set(new_country_iso)
+        )
+        countries_data["byContinent"] = by_continent
+        countries_data["count"] = display_country_count(by_continent)
         if lincoln_changed:
             countries_data["lincolnVisitedIsoNums"] = sorted(new_lincoln_iso)
             countries_data.setdefault("lincolnMarker", "👶")
@@ -403,7 +453,8 @@ def main() -> int:
         "trips_scanned": len(trips),
         "trips_excluded": len(excluded),
         "visited_states": len(new_state_fips),
-        "visited_countries": len(new_country_iso),
+        "visited_countries": countries_data.get("count")
+        or display_country_count(countries_data.get("byContinent", {})),
         "added_states": names_for_fips(states_data["states"], added_state_fips),
         "added_countries": names_for_iso(countries_data["countries"], added_country_iso),
         "lincoln_countries": len(new_lincoln_iso),
@@ -447,7 +498,7 @@ def main() -> int:
             if trips:
                 lines.append(f"- {state_name} ← {', '.join(trips)}")
     if added_country_names:
-        lines.append(f"**New countries:** {', '.join(added_country_names)} ({len(new_country_iso)} total)")
+        lines.append(f"**New countries:** {', '.join(added_country_names)} ({snapshot['visited_countries']} total)")
         for country_name in added_country_names:
             trips = snapshot.get("added_country_sources", {}).get(country_name, [])
             if trips:
@@ -455,6 +506,21 @@ def main() -> int:
         lines.append(
             "**Lincoln?** For each new country above — did he come? "
             "Reply which should get 👶 on the map (TripIt child flag is not enough by itself)."
+        )
+    elif pending_lincoln_ask := snapshot.get("pending_lincoln_ask_iso"):
+        pending_names = names_for_iso(countries_data["countries"], set(pending_lincoln_ask))
+        if pending_names:
+            lines.append(
+                f"**New countries on map (no DM last run):** {', '.join(pending_names)} "
+                f"({snapshot['visited_countries']} total)."
+            )
+            lines.append(
+                "**Lincoln?** For each — did he come? Reply which get 👶 "
+                "(TripIt child flag alone is not enough)."
+            )
+    if snapshot.get("added_lincoln_countries"):
+        lines.append(
+            f"**Lincoln 👶 added:** {', '.join(snapshot['added_lincoln_countries'])}"
         )
     lines.append("Live after Railway deploy: https://tswartz-production.up.railway.app/travel/")
     notify_tony("\n".join(lines))

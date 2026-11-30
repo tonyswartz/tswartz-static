@@ -1,6 +1,6 @@
 {
-  "source": "tripit auto-sync (2026-11-29)",
-  "count": 42,
+  "source": "tripit auto-sync + master fix (2026-11-30)",
+  "count": 43,
   "lincolnMarker": "\ud83d\udc76",
   "lincolnVisitedIsoNums": [
     "044",
@@ -279,6 +279,13 @@
       "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/singapore-360x270.jpg"
     },
     {
+      "name": "South Korea",
+      "iso3": "KOR",
+      "isoNum": "410",
+      "continent": "Asia",
+      "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/south-korea-360x270.jpg"
+    },
+    {
       "name": "Spain",
       "iso3": "ESP",
       "isoNum": "724",
@@ -307,6 +314,13 @@
       "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/thailand-360x270.jpg"
     },
     {
+      "name": "Taiwan",
+      "iso3": "TWN",
+      "isoNum": "158",
+      "continent": "Asia",
+      "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/taiwan-360x270.jpg"
+    },
+    {
       "name": "T\u00fcrkiye",
       "iso3": "TUR",
       "isoNum": "792",
@@ -326,6 +340,13 @@
       "isoNum": "858",
       "continent": "South America",
       "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/uruguay-360x270.jpg"
+    },
+    {
+      "name": "Vietnam",
+      "iso3": "VNM",
+      "isoNum": "704",
+      "continent": "Asia",
+      "thumb": "https://cdn1.matadornetwork.com/blogs/1/2011/05/vietnam-360x270.jpg"
     },
     {
       "name": "Vatican City",
@@ -348,8 +369,11 @@
       "Japan",
       "Qatar",
       "Singapore",
+      "South Korea",
+      "Taiwan",
       "Thailand",
-      "T\u00fcrkiye"
+      "T\u00fcrkiye",
+      "Vietnam"
     ],
     "Europe": [
       "Denmark",

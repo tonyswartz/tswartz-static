@@ -354,7 +354,7 @@ function renderContinents(container, grouped, total, unit, opts = {}) {
   let footer = '';
   if (lincolnNames?.size) {
     const legendItems = [...lincolnNames].sort().map(n => `${escapeHtml(n)} ${marker}`);
-    footer = `<p class="travel-lincoln-legend">${legendItems.join(' · ')}</p>`;
+    footer = `<p class="travel-lincoln-legend"><span class="travel-lincoln-heading">Lincoln has traveled to:</span> ${legendItems.join(' · ')}</p>`;
   }
 
   container.innerHTML = blocks + footer;

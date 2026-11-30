@@ -332,6 +332,12 @@ body.travel-page main.page.blog-page {
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
+.travel-lincoln-heading {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
 .us-map-wrap {
   width: 100%;
   aspect-ratio: 1.6 / 1;
