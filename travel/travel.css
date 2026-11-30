@@ -321,10 +321,6 @@ body.travel-page main.page.blog-page {
   stroke-width: 0.6px;
 }
 
-.travel-lincoln-block {
-  grid-column: 1 / -1;
-}
-
 .us-map-wrap {
   width: 100%;
   aspect-ratio: 1.6 / 1;
@@ -554,12 +550,6 @@ body.travel-page main.page.blog-page {
 
   .continent-block h3 {
     font-size: 0.85rem;
-  }
-
-  .travel-lincoln-legend {
-    font-size: 0.875rem;
-    margin-top: 16px;
-    padding: 12px;
   }
 
   .gallery-track-wrap {
