@@ -394,29 +394,17 @@ def main() -> int:
         trip_fips |= fips
         trip_iso |= iso_nums
 
-    lincoln_trip_iso: set[str] = set()
-    for trip in started_trips:
-        uuid = trip.get("uuid")
-        if not uuid or uuid in excluded:
-            continue
-        detail = fetch_trip_detail(uuid)
-        if not trip_has_child_traveler(detail):
-            continue
-        _, iso_nums = extract_from_trip_detail(detail, abbr_fips, alpha2_to_isonum)
-        lincoln_trip_iso |= iso_nums
-
     new_state_fips = before_state_fips | trip_fips
     new_country_iso = before_country_iso | trip_iso
     added_state_fips = new_state_fips - before_state_fips
     added_country_iso = new_country_iso - before_country_iso
-    # Auto-add Lincoln only for countries already on the map; new countries need Tony's OK.
-    auto_lincoln_iso = lincoln_trip_iso - added_country_iso
-    new_lincoln_iso = before_lincoln_iso | auto_lincoln_iso
-    lincoln_changed = new_lincoln_iso != before_lincoln_iso
+    # Lincoln 👶 is manual-only (Tony DM) — TripIt guest notes are too noisy.
+    new_lincoln_iso = before_lincoln_iso
+    lincoln_changed = False
     pending_lincoln_ask = sorted(added_country_iso)
 
     states_changed = added_state_fips != set()
-    countries_changed = added_country_iso != set() or lincoln_changed
+    countries_changed = added_country_iso != set()
 
     if states_changed:
         states_data["visitedFips"] = sorted(new_state_fips)
