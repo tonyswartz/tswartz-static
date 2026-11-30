@@ -321,21 +321,8 @@ body.travel-page main.page.blog-page {
   stroke-width: 0.6px;
 }
 
-.travel-lincoln-legend {
-  margin: 20px 0 0;
-  padding: 14px 16px;
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.55);
-  border-radius: 14px;
-  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.06);
-}
-
-.travel-lincoln-heading {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 1rem;
+.travel-lincoln-block {
+  grid-column: 1 / -1;
 }
 
 .us-map-wrap {

@@ -353,8 +353,12 @@ function renderContinents(container, grouped, total, unit, opts = {}) {
 
   let footer = '';
   if (lincolnNames?.size) {
-    const legendItems = [...lincolnNames].sort().map(n => `${escapeHtml(n)} ${marker}`);
-    footer = `<p class="travel-lincoln-legend"><span class="travel-lincoln-heading">Lincoln has traveled to:</span> ${legendItems.join(' · ')}</p>`;
+    const legendItems = [...lincolnNames].sort();
+    footer = `
+      <section class="continent-block travel-lincoln-block">
+        <h3><span class="continent-name">Lincoln has traveled to</span> <span class="continent-count">${legendItems.length}</span></h3>
+        <ul>${legendItems.map(n => `<li>${escapeHtml(n)} ${marker}</li>`).join('')}</ul>
+      </section>`;
   }
 
   container.innerHTML = blocks + footer;
