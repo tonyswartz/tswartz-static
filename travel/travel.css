@@ -102,7 +102,9 @@ body.travel-page main.page.blog-page {
 }
 
 .travel-page .travel-panel {
-  width: min(100%, 920px);
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
   max-height: none;
   overflow: visible;
   box-shadow: none;
